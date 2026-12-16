@@ -1,8 +1,12 @@
 
 import axios from "axios";
 
+const defaultApiUrl = import.meta.env.PROD
+  ? "https://mern-realtime-chat-app-3dum.onrender.com/api"
+  : "http://localhost:8001/api";
+
 const api = axios.create({
-  baseURL: import.meta.env.VITE_API_URL || "http://localhost:8001/api",
+  baseURL: import.meta.env.VITE_API_URL || defaultApiUrl,
   headers: {
     "Content-Type": "application/json",
   },
