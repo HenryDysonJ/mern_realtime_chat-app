@@ -14,12 +14,19 @@ const msgRoutes = require("./routes/message.routes");
 const chatsRoutes = require('./routes/chats.routes');
 
 const PORT = process.env.PORT || 8000;
-const FRONTEND_URL = process.env.FRONTEND_URL || "http://localhost:5173";
+const allowedOrigins = [
+    "http://localhost:5173",
+    "https://mernchat-app.vercel.app",
+    ...(process.env.FRONTEND_URL || "")
+        .split(",")
+        .map((origin) => origin.trim().replace(/\/+$/, ""))
+        .filter(Boolean)
+];
 
 const app = express();
 
 app.use(cors({
-    origin: FRONTEND_URL,
+    origin: allowedOrigins,
     credentials:true,
     methods: ["GET", "POST", "PUT", "DELETE"]
 }));
@@ -30,7 +37,7 @@ const server = http.createServer(app);
 
 const io = new Server(server, {
     cors: {
-        origin: FRONTEND_URL,
+        origin: allowedOrigins,
         methods: ["GET", "POST"],
         credentials: true
     }
